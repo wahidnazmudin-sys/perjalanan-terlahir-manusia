@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perjalanan Terlahir Manusia — Berproses Secara Terarah</title>
+<meta name="description" content="Platform perjalanan pengembangan diri 5 tahap: Lahir, Belajar, Berkarya, Menginspirasi, Membangun Masa Depan. Misi 30 Hari, 4 pilar, kurikulum buku dan tokoh. Gratis total — semua fitur inti tanpa bayar.">
+<meta name="theme-color" content="#1d3b2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="utama">
+  <div class="header-isi">
+    <a class="logo" href="#" data-nav="beranda" aria-label="Perjalanan Terlahir Manusia">
+      <svg class="tunas" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d3b2a"/><path d="M32 50 V34" stroke="#f7f2e7" stroke-width="4" stroke-linecap="round"/><path d="M32 36 C32 26 25 20 15 20 C15 31 22 37 32 36 Z" fill="#7fa88c"/><path d="M32 32 C32 22 39 15 50 15 C50 27 42 33 32 32 Z" fill="#dcebe0"/></svg>
+      <span>Terlahir Manusia<small>Platform Perjalanan</small></span>
+    </a>
+    <nav class="utama" aria-label="Navigasi utama">
+      <button type="button" data-nav="beranda" class="aktif">Beranda</button>
+      <button type="button" data-nav="jalur">Jalur</button>
+      <button type="button" data-nav="misi">Misi 30 Hari</button>
+      <button type="button" data-nav="pilar">Pilar</button>
+      <button type="button" data-nav="kurikulum">Kurikulum</button>
+      <button type="button" data-nav="ruang">Ruang Berproses</button>
+      <button type="button" data-nav="komunitas">Komunitas</button>
+      <button type="button" data-nav="akun">Akun</button>
+    </nav>
+    <button type="button" class="tombol-tema" id="tombol-tema" aria-label="Ganti mode gelap/terang">Mode gelap</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ BERANDA ============ -->
+<div class="view aktif" id="view-beranda">
+  <section class="hero">
+    <div class="bungkus">
+      <span class="label-gratis">Gratis total — semua fitur inti tanpa bayar</span>
+      <h1>Perjalanan <span class="warna">Terlahir Manusia</span></h1>
+      <p class="lead">Berproses secara terarah, satu langkah kecil setiap hari. Lima tahap perjalanan, Misi 30 Hari, empat pilar, dan kurikulum dari buku serta tokoh yang sudah berjalan — tanpa janji hasil, dengan bukti harian.</p>
+      <div class="aksi-hero">
+        <button type="button" class="btn" id="btn-mulai-hero">Mulai Perjalanan</button>
+        <button type="button" class="btn sekunder" data-nav="jalur">Lihat Jalur 5 Tahap</button>
+      </div>
+      <svg class="gunung-hero" viewBox="0 0 1120 340" role="img" aria-label="Ilustrasi gunung perjalanan lima tahap">
+        <rect width="1120" height="340" fill="#eaf2e4"/>
+        <circle cx="940" cy="70" r="38" fill="#e8c877"/>
+        <path d="M0 340 L300 120 L470 240 L650 80 L820 210 L1120 340 Z" fill="#2c5a3f"/>
+        <path d="M0 340 L220 190 L420 300 L620 160 L850 290 L1120 340 Z" fill="#1d3b2a" opacity=".85"/>
+        <path d="M650 80 L610 125 L650 112 L692 128 Z" fill="#f7f2e7"/>
+        <path d="M120 320 C320 260 420 210 560 160 C700 112 760 100 650 84" fill="none" stroke="#e8c877" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+        <g font-family="Georgia,serif" font-size="21" fill="#f7f2e7" font-weight="bold">
+          <text x="105" y="312">01 Lahir</text><text x="330" y="248">02 Belajar</text>
+          <text x="545" y="196">03 Berkarya</text><text x="720" y="205">04 Menginspirasi</text>
+          <text x="600" y="58" fill="#1d3b2a">05 Membangun Masa Depan</text>
+        </g>
+      </svg>
+      <div class="strip-fitur">
+        <div class="fitur"><b>Jalur 5 Tahap</b><span>Lahir sampai Membangun Masa Depan, naik tahap karena bukti.</span></div>
+        <div class="fitur"><b>Misi 30 Hari</b><span>7 kebiasaan harian dengan versi 2 menit untuk hari berat.</span></div>
+        <div class="fitur"><b>4 Pilar</b><span>Perencanaan, Investasi, Keuangan Pribadi, Komunitas.</span></div>
+        <div class="fitur"><b>Kurikulum Jujur</b><span>Buku dan tokoh Indonesia, lengkap dengan catatan kritiknya.</span></div>
+        <div class="fitur"><b>Komunitas Aman</b><span>Chat anonim nama samaran dengan moderasi aktif.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Dashboard Saya</h2>
+      <p class="subjudul" id="dashboard-sapaan">Mulai perjalananmu untuk melihat tahap, langkah berikutnya, dan progres misimu di sini. Semuanya mulai dari kosong — progresmu sendiri yang mengisinya.</p>
+      <div id="dashboard-isi"></div>
+    </div>
+  </section>
+
+  <section class="blok" id="seksi-mulai">
+    <div class="bungkus">
+      <h2>Mulai Perjalanan</h2>
+      <p class="subjudul">Pilih tahapmu saat ini dengan jujur — tidak ada tahap yang memalukan. Sistem akan menunjukkan satu langkah berikutnya yang paling masuk akal.</p>
+      <form id="form-mulai" class="kartu" novalidate>
+        <div class="pesan" id="pesan-mulai" role="status"></div>
+        <label for="input-nama">Nama panggilan</label>
+        <input id="input-nama" name="nama" maxlength="40" placeholder="Mis. Wahid" autocomplete="nickname">
+        <label>Tahapmu saat ini</label>
+        <div class="pilihan-tahap" id="pilihan-tahap"></div>
+        <label for="input-fokus">Fokus pilar utama</label>
+        <select id="input-fokus" name="fokus"></select>
+        <label for="input-identitas">Identitas yang ingin kamu bangun</label>
+        <input id="input-identitas" name="identitas" maxlength="60" list="daftar-identitas" placeholder="Mis. Saya pembaca">
+        <datalist id="daftar-identitas"></datalist>
+        <p class="catatan">Prinsip Atomic Habits (James Clear): perubahan awet berangkat dari identitas. Setiap centang kebiasaan adalah suara untuk identitas itu.</p>
+        <button type="submit" class="btn">Simpan &amp; Mulai Berproses</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ JALUR ============ -->
+<div class="view" id="view-jalur">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Jalur 5 Tahap</h2>
+      <p class="subjudul">Klik tiap tahap untuk melihat fokus, kriteria naik tahap berbasis bukti, dan langkah kecilnya. Penanda di peta gunung bergerak mengikuti progres nyatamu — mulai dari kaki gunung.</p>
+      <div class="peta-gunung" id="peta-gunung"></div>
+      <div class="jalur" id="jalur-tahap"></div>
+      <div id="detail-tahap"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MISI ============ -->
+<div class="view" id="view-misi">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Misi 30 Hari</h2>
+      <p class="subjudul">7 kebiasaan harian: Bangun Pagi, Minum Air, Olahraga, Membaca, Jurnal, No Junk Food, Meditasi. Hari dianggap selesai bila minimal 5 dari 7 tercentang. Hari berat? Pakai versi 2 menit — tetap dihitung. Aturannya sederhana: jangan bolong dua kali.</p>
+      <div id="misi-isi"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PILAR ============ -->
+<div class="view" id="view-pilar">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Empat Pilar</h2>
+      <p class="subjudul">Checklist langkah berurutan yang tersimpan. Selesaikan satu per satu; langkah berikutnya otomatis muncul di dashboard.</p>
+      <div class="grid duo" id="pilar-isi"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ KURIKULUM ============ -->
+<div class="view" id="view-kurikulum">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Kurikulum: Buku &amp; Tokoh</h2>
+      <p class="subjudul">Prinsip ditulis dengan kata sendiri dan atribusi penulisnya, tanpa kutipan karangan. Klik kartu buku untuk membuka detailnya.</p>
+      <div class="peringatan" style="margin-bottom:1rem">
+        <b>Catatan kejujuran.</b> Kebiasaan orang sukses berkorelasi dengan keberhasilan mereka, bukan jaminan hasil yang sama. Modal awal, lingkungan, kesehatan, jaringan, dan keberuntungan berperan besar. Kita juga hanya mendengar kisah yang berhasil (survivorship bias), jadi kurikulum ini memakai prinsip yang masuk akal dan teruji luas, bukan meniru ritual persis satu tokoh. Materi keuangan di sini adalah edukasi umum, bukan nasihat investasi personal.
+      </div>
+      <h3 class="serif">Buku</h3>
+      <div class="grid duo" id="buku-isi"></div>
+      <h3 class="serif" style="margin-top:2rem">Tokoh Indonesia</h3>
+      <div class="grid trio" id="tokoh-isi"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ RUANG BERPROSES ============ -->
+<div class="view" id="view-ruang">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Ruang Berproses</h2>
+      <p class="subjudul">Alat harianmu: heatmap kebiasaan, timer fokus, surat masa depan, jurnal, simulasi compounding, tantangan mingguan, teman seperjalanan, dan pengingat.</p>
+      <div class="grid duo">
+        <div class="kartu">
+          <h3 class="serif">Heatmap Kebiasaan</h3>
+          <p class="catatan">70 hari terakhir dari centang misimu. Makin gelap, makin banyak kebiasaan selesai hari itu.</p>
+          <div class="heatmap" id="heatmap"></div>
+          <p class="catatan" id="heatmap-ket"></p>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Timer Fokus (Deep Work)</h3>
+          <p class="catatan">Satu tugas, ponsel senyap. Sesi yang selesai tercatat otomatis.</p>
+          <div class="pilihan-skala" id="timer-pilihan">
+            <button type="button" data-menit="25" class="aktif">25 menit</button>
+            <button type="button" data-menit="50">50 menit</button>
+            <button type="button" data-menit="90">90 menit</button>
+          </div>
+          <div class="timer-angka" id="timer-angka">25:00</div>
+          <div class="baris-tombol">
+            <button type="button" class="btn kecil" id="timer-mulai">Mulai</button>
+            <button type="button" class="btn kecil sekunder" id="timer-jeda">Jeda</button>
+            <button type="button" class="btn kecil sekunder" id="timer-reset">Reset</button>
+          </div>
+          <p class="catatan" id="timer-ket"></p>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Jurnal 3 Kolom</h3>
+          <div class="pesan" id="pesan-jurnal" role="status"></div>
+          <label for="jurnal-syukur">Hari ini aku bersyukur karena…</label>
+          <textarea id="jurnal-syukur" rows="2" maxlength="500"></textarea>
+          <label for="jurnal-belajar">Hari ini aku belajar…</label>
+          <textarea id="jurnal-belajar" rows="2" maxlength="500"></textarea>
+          <label for="jurnal-besok">Besok, satu langkahku…</label>
+          <textarea id="jurnal-besok" rows="2" maxlength="500"></textarea>
+          <div class="baris-tombol" style="justify-content:flex-start">
+            <button type="button" class="btn kecil" id="jurnal-simpan">Simpan Jurnal Hari Ini</button>
+          </div>
+          <p class="catatan" id="jurnal-ket"></p>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Surat untuk Masa Depan</h3>
+          <p class="catatan">Tulis surat untuk dirimu sendiri. Surat terkunci sampai tanggal bukanya tiba.</p>
+          <div class="pesan" id="pesan-surat" role="status"></div>
+          <label for="surat-isi">Isi surat</label>
+          <textarea id="surat-isi" rows="4" maxlength="2000" placeholder="Halo diriku di masa depan…"></textarea>
+          <label for="surat-hari">Dibuka setelah</label>
+          <select id="surat-hari">
+            <option value="30">30 hari</option>
+            <option value="90">90 hari</option>
+          </select>
+          <div class="baris-tombol" style="justify-content:flex-start">
+            <button type="button" class="btn kecil" id="surat-kirim">Kunci Surat</button>
+          </div>
+          <div id="surat-daftar"></div>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Kalkulator Compounding</h3>
+          <p class="peringatan"><b>Simulasi edukasi — bukan janji imbal hasil.</b> Angka di bawah hanya ilustrasi hitungan bunga berbunga dengan asumsi yang kamu masukkan sendiri. Hasil investasi nyata bisa lebih rendah, bahkan rugi.</p>
+          <label for="comp-awal">Modal awal (Rp)</label>
+          <input id="comp-awal" type="number" min="0" value="1000000">
+          <label for="comp-bulanan">Setoran per bulan (Rp)</label>
+          <input id="comp-bulanan" type="number" min="0" value="300000">
+          <label for="comp-tahun">Jangka waktu (tahun)</label>
+          <input id="comp-tahun" type="number" min="1" max="50" value="10">
+          <label for="comp-imbal">Asumsi imbal hasil per tahun (%)</label>
+          <input id="comp-imbal" type="number" min="0" max="50" step="0.5" value="8">
+          <div class="baris-tombol" style="justify-content:flex-start">
+            <button type="button" class="btn kecil" id="comp-hitung">Hitung Simulasi</button>
+          </div>
+          <p id="comp-hasil" class="catatan"></p>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Tantangan Mingguan</h3>
+          <div id="tantangan-isi"></div>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Teman Seperjalanan</h3>
+          <p class="catatan">Bagikan kodemu ke temanmu, atau masukkan kode teman untuk melihat ringkasan progresnya dan saling menyemangati.</p>
+          <div class="pesan" id="pesan-teman" role="status"></div>
+          <p>Kode milikmu: <b id="kode-saya">—</b></p>
+          <label for="teman-kode">Kode teman</label>
+          <div class="kirim-baris">
+            <input id="teman-kode" maxlength="20" placeholder="Mis. TM-AB12CD">
+            <button type="button" class="btn kecil" id="teman-tambah">Tambah Teman</button>
+          </div>
+          <div id="teman-daftar"></div>
+        </div>
+
+        <div class="kartu">
+          <h3 class="serif">Pengingat Harian</h3>
+          <p class="catatan">Atur jam pengingat untuk mencentang misi. Notifikasi tampil bila kamu mengizinkannya dan halaman ini terbuka / terpasang sebagai aplikasi.</p>
+          <div class="pesan" id="pesan-pengingat" role="status"></div>
+          <label for="pengingat-jam">Jam pengingat</label>
+          <input id="pengingat-jam" type="time">
+          <div class="baris-tombol" style="justify-content:flex-start">
+            <button type="button" class="btn kecil" id="pengingat-simpan">Simpan Pengingat</button>
+            <button type="button" class="btn kecil sekunder" id="pengingat-izin">Izinkan Notifikasi</button>
+          </div>
+          <p class="catatan" id="pengingat-ket"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ KOMUNITAS ============ -->
+<div class="view" id="view-komunitas">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Komunitas</h2>
+      <p class="subjudul">Satu ruang untuk semua pengguna, dengan nama samaran. Jaga ruang ini tetap aman: tanpa spam, SARA, pornografi, kata kasar, promosi/jualan, nasihat investasi, tautan, atau nomor kontak. Baca <a href="aturan-komunitas.html">Aturan Komunitas</a>.</p>
+      <div class="kartu" style="margin-bottom:1rem">
+        <label for="nama-samaran">Nama samaranmu di komunitas</label>
+        <div class="kirim-baris">
+          <input id="nama-samaran" maxlength="30" placeholder="Mis. Penjelajah Pagi">
+          <button type="button" class="btn kecil" id="samaran-simpan">Simpan Nama Samaran</button>
+        </div>
+        <div class="pesan" id="pesan-samaran" role="status"></div>
+        <p class="catatan">Nama samaran ikut difilter moderasi. Di server, pesan tetap terikat akunmu untuk keperluan moderasi — lihat <a href="privasi.html">Kebijakan Privasi</a>.</p>
+      </div>
+      <div class="grid duo">
+        <div class="kartu">
+          <h3 class="serif">Chat Komunitas</h3>
+          <div class="pesan" id="pesan-chat" role="status"></div>
+          <div class="chat-kotak" id="chat-daftar"></div>
+          <div class="kirim-baris">
+            <input id="chat-input" maxlength="500" placeholder="Tulis pesan yang baik…">
+            <button type="button" class="btn kecil" id="chat-kirim">Kirim</button>
+          </div>
+        </div>
+        <div class="kartu">
+          <h3 class="serif">Status Kegiatan</h3>
+          <div class="pesan" id="pesan-status" role="status"></div>
+          <div class="chat-kotak" id="status-daftar"></div>
+          <div class="kirim-baris">
+            <input id="status-input" maxlength="280" placeholder="Mis. Hari ke-12 misi: selesai olahraga pagi.">
+            <button type="button" class="btn kecil" id="status-kirim">Bagikan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ AKUN ============ -->
+<div class="view" id="view-akun">
+  <section class="blok">
+    <div class="bungkus">
+      <h2>Akun</h2>
+      <div id="akun-isi"></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="utama">
+  <div class="bungkus kolom">
+    <div>
+      <b class="serif" style="font-size:1.15rem">Perjalanan Terlahir Manusia</b>
+      <p style="max-width:420px">Sebuah karya tetap terlahir dari manusia. Platform ini gratis total — semua fitur inti tanpa bayar.</p>
+      <p class="catatan" style="color:#b9cdbd">Materi investasi dan keuangan adalah edukasi umum, bukan nasihat investasi personal, dan tanpa janji imbal hasil.</p>
+    </div>
+    <div>
+      <p><a href="aturan-komunitas.html">Aturan Komunitas</a></p>
+      <p><a href="privasi.html">Kebijakan Privasi</a></p>
+      <p><a href="#" data-nav="kurikulum">Kurikulum</a></p>
+      <p><a href="#" data-nav="komunitas">Komunitas</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/moderasi.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
