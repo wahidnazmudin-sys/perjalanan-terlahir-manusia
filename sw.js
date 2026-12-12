@@ -1,7 +1,7 @@
 /* Service worker Platform Perjalanan Terlahir Manusia.
    Cache app shell agar bisa dipasang (PWA) dan dibuka offline.
    Data pengguna tidak di-cache di sini (localStorage / Supabase). */
-var CACHE = "perjalanan-tm-v1";
+var CACHE = "perjalanan-tm-v3";
 var APP_SHELL = [
   "./",
   "./index.html",
@@ -14,7 +14,14 @@ var APP_SHELL = [
   "./assets/supabase-client.js",
   "./assets/app.js",
   "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/icon-512.png",
+  "./assets/hero-pendaki.webp",
+  "./assets/pilar-perencanaan.webp",
+  "./assets/pilar-investasi.webp",
+  "./assets/pilar-keuangan.webp",
+  "./assets/pilar-komunitas.webp",
+  "./assets/seedling.webp",
+  "./assets/cta.webp"
 ];
 
 self.addEventListener("install", function (event) {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kebijakan Privasi — Perjalanan Terlahir Manusia</title>
 <meta name="description" content="Kebijakan privasi Platform Perjalanan Terlahir Manusia: data apa yang disimpan, chat anonim nama samaran yang terikat akun untuk moderasi, dan hak menghapus data.">
-<meta name="theme-color" content="#1d3b2a">
+<meta name="theme-color" content="#14532d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/app.css">
@@ -14,7 +14,7 @@
 <header class="utama">
   <div class="header-isi">
     <a class="logo" href="index.html">
-      <svg class="tunas" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d3b2a"/><path d="M32 50 V34" stroke="#f7f2e7" stroke-width="4" stroke-linecap="round"/><path d="M32 36 C32 26 25 20 15 20 C15 31 22 37 32 36 Z" fill="#7fa88c"/><path d="M32 32 C32 22 39 15 50 15 C50 27 42 33 32 32 Z" fill="#dcebe0"/></svg>
+      <svg class="tunas" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#14532d"/><path d="M32 50 V34" stroke="#faf6ec" stroke-width="4" stroke-linecap="round"/><path d="M32 36 C32 26 25 20 15 20 C15 31 22 37 32 36 Z" fill="#7fa88c"/><path d="M32 32 C32 22 39 15 50 15 C50 27 42 33 32 32 Z" fill="#dcebe0"/></svg>
       <span>Terlahir Manusia<small>Platform Perjalanan</small></span>
     </a>
     <nav class="utama" aria-label="Navigasi">
@@ -81,6 +81,6 @@
     <div><p><a href="aturan-komunitas.html">Aturan Komunitas</a></p><p><a href="privasi.html">Kebijakan Privasi</a></p></div>
   </div>
 </footer>
-<script>try{var t=localStorage.getItem("perjalanan:tema");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{localStorage.removeItem("perjalanan:tema");if(localStorage.getItem("perjalanan:tema-v2")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </body>
 </html>
