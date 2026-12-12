@@ -51,7 +51,7 @@
 
   /* ---------- store demo (localStorage per user id) ---------- */
   var K_DAFTAR = "perjalanan:daftarProfil", K_AKTIF = "perjalanan:profilAktif",
-      K_KOMUNITAS = "perjalanan:komunitas", K_TEMA = "perjalanan:tema";
+      K_KOMUNITAS = "perjalanan:komunitas", K_TEMA = "perjalanan:tema-v2";
   function kunciPengguna(id) { return "perjalanan:pengguna:" + id; }
   function bacaJSON(k, bawaan) {
     try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : bawaan; }
@@ -248,18 +248,45 @@
   }
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-nav]");
-    if (t) { e.preventDefault(); pindahView(t.dataset.nav); }
+    if (t) { e.preventDefault();
+      if (t.dataset.nav === "tentang") { pindahView("beranda"); setTimeout(function(){ document.querySelector("footer.utama").scrollIntoView({behavior:"smooth"}); },80); }
+      else pindahView(t.dataset.nav); }
   });
   function terapkanTema() {
-    var tema = state.profile.tema || localStorage.getItem(K_TEMA) || "light";
+    /* v2: bawaan kunjungan pertama selalu terang. Gelap hanya bila pengguna
+       menekan tombol mode gelap di v2 (kunci perjalanan:tema-v2); simpanan
+       tema gelap versi lama (perjalanan:tema / profil lama) diabaikan. */
+    try { localStorage.removeItem("perjalanan:tema"); } catch (e) {}
+    var tema = "light";
+    try { if (localStorage.getItem(K_TEMA) === "dark") tema = "dark"; } catch (e) {}
+    state.profile.tema = tema;
     document.documentElement.setAttribute("data-theme", tema);
-    $("#tombol-tema").textContent = tema === "dark" ? "Mode terang" : "Mode gelap";
+    $("#tombol-tema").innerHTML = '<svg class="ikon" aria-hidden="true"><use href="#i-' + (tema === "dark" ? "sun" : "moon") + '"/></svg>';
   }
   $("#tombol-tema").addEventListener("click", function () {
     state.profile.tema = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     localStorage.setItem(K_TEMA, state.profile.tema);
     simpan(); syncProfil(); terapkanTema();
   });
+  var btnMenu = $("#tombol-menu");
+  if (btnMenu) btnMenu.addEventListener("click", function () {
+    var nav = document.querySelector("nav.utama"); var buka = nav.classList.toggle("buka");
+    btnMenu.innerHTML = '<svg class="ikon" aria-hidden="true"><use href="#i-' + (buka ? "x" : "menu") + '"/></svg>';
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("nav.utama button")) { document.querySelector("nav.utama").classList.remove("buka");
+      if (btnMenu) btnMenu.innerHTML = '<svg class="ikon" aria-hidden="true"><use href="#i-menu"/></svg>'; }
+  });
+  var formNl = $("#form-newsletter");
+  if (formNl) formNl.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("#input-newsletter").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#pesan-newsletter").textContent = "Tulis alamat email yang benar dulu ya."; return; }
+    try { localStorage.setItem("perjalanan:newsletter", email); } catch (err) {}
+    $("#pesan-newsletter").textContent = "Terima kasih! Emailmu tersimpan di perangkat ini; pengiriman newsletter aktif setelah layanan email disambungkan.";
+    formNl.reset();
+  });
+  var th = $("#tahun-footer"); if (th) th.textContent = new Date().getFullYear();
   $("#btn-mulai-hero").addEventListener("click", function () {
     pindahView("beranda");
     setTimeout(function () { $("#seksi-mulai").scrollIntoView({ behavior: "smooth" }); }, 60);
@@ -343,12 +370,12 @@
     $("#peta-gunung").innerHTML =
       '<svg viewBox="0 0 1000 360" role="img" aria-label="Peta gunung perjalanan" style="width:100%;display:block">' +
       '<path d="M0 360 L260 150 L430 260 L620 90 L800 220 L1000 360 Z" fill="#2c5a3f" opacity=".9"/>' +
-      '<path d="M620 90 L585 130 L620 118 L656 132 Z" fill="#f7f2e7"/>' +
+      '<path d="M620 90 L585 130 L620 118 L656 132 Z" fill="#faf6ec"/>' +
       '<path d="' + jalurPath + '" fill="none" stroke="#e8c877" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/>' +
       titik.map(function (t, i) {
-        return '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="17" fill="' + (i + 1 === state.profile.tahap && sudahMulai() ? "#c99a3c" : "#f7f2e7") + '" stroke="#1d3b2a" stroke-width="3"/>' +
-          '<text x="' + t[0] + '" y="' + (t[1] + 6) + '" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" fill="#1d3b2a">' + (i + 1) + "</text>" +
-          '<text x="' + t[0] + '" y="' + (t[1] + 42) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="#f7f2e7">' + esc(D.TAHAP[i].nama) + "</text>";
+        return '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="17" fill="' + (i + 1 === state.profile.tahap && sudahMulai() ? "#c99a3c" : "#faf6ec") + '" stroke="#14532d" stroke-width="3"/>' +
+          '<text x="' + t[0] + '" y="' + (t[1] + 6) + '" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" fill="#14532d">' + (i + 1) + "</text>" +
+          '<text x="' + t[0] + '" y="' + (t[1] + 42) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="#faf6ec">' + esc(D.TAHAP[i].nama) + "</text>";
       }).join("") +
       '<g><circle cx="' + mx + '" cy="' + (my - 34) + '" r="13" fill="#b3402e" stroke="#fff" stroke-width="3"/>' +
       '<text x="' + mx + '" y="' + (my - 58) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="#b3402e">Kamu di sini</text></g></svg>' +
@@ -488,16 +515,16 @@
     var stat = statistikSiklus();
     var c = document.createElement("canvas"); c.width = 1200; c.height = 850;
     var x = c.getContext("2d");
-    x.fillStyle = "#f7f2e7"; x.fillRect(0, 0, 1200, 850);
-    x.strokeStyle = "#1d3b2a"; x.lineWidth = 10; x.strokeRect(40, 40, 1120, 770);
+    x.fillStyle = "#faf6ec"; x.fillRect(0, 0, 1200, 850);
+    x.strokeStyle = "#14532d"; x.lineWidth = 10; x.strokeRect(40, 40, 1120, 770);
     x.strokeStyle = "#c99a3c"; x.lineWidth = 3; x.strokeRect(62, 62, 1076, 726);
-    x.textAlign = "center"; x.fillStyle = "#1d3b2a";
+    x.textAlign = "center"; x.fillStyle = "#14532d";
     x.font = "bold 44px Georgia,serif"; x.fillText("SERTIFIKAT MISI 30 HARI", 600, 190);
     x.font = "26px Georgia,serif"; x.fillStyle = "#5a6b60";
     x.fillText("Perjalanan Terlahir Manusia", 600, 240);
     x.fillStyle = "#22312a"; x.font = "30px Georgia,serif";
     x.fillText("Diberikan kepada", 600, 340);
-    x.font = "bold 64px Georgia,serif"; x.fillStyle = "#1d3b2a";
+    x.font = "bold 64px Georgia,serif"; x.fillStyle = "#14532d";
     x.fillText(state.profile.nama || "Pejuang Perjalanan", 600, 430);
     x.font = "27px Georgia,serif"; x.fillStyle = "#22312a";
     x.fillText("yang menyelesaikan " + stat.selesai + " dari 30 hari Misi 30 Hari (siklus " + state.profile.siklus + ")", 600, 510);
@@ -516,7 +543,7 @@
     $("#pilar-isi").innerHTML = D.PILAR.map(function (p) {
       var selesaiMap = state.pilar[p.id] || {};
       var jml = p.langkah.filter(function (l) { return selesaiMap[l.id]; }).length;
-      return '<div class="kartu"><span class="chip">' + p.ikon + " Pilar</span>" +
+      return '<div class="kartu"><span class="chip">Pilar</span>' +
         (state.profile.fokus === p.id && sudahMulai() ? '<span class="chip">Fokus utamamu</span>' : "") +
         '<h3 class="serif" style="margin:.4rem 0">' + esc(p.nama) + "</h3>" +
         "<p>" + esc(p.ringkas) + "</p>" +
@@ -1064,7 +1091,28 @@
   }
 
   /* ---------- render semua & init ---------- */
-  function renderSemua() {
+
+  /* ---------- ringkasan beranda gaya studio ---------- */
+  function renderRingkasBeranda() {
+    var kotak = $("#progres-ringkas");
+    if (kotak) {
+      var daftarCentang = Object.keys(state.misi || {}).map(function (k) { var d = state.misi[k] || {}; return (d.centang || d || []).filter(Boolean).length; });
+      var hari = daftarCentang.filter(function (n) { return n >= 5; }).length;
+      var centang = daftarCentang.reduce(function (a, n) { return a + n; }, 0);
+      kotak.innerHTML = sudahMulai()
+        ? '<p class="serif" style="font-size:30px;margin:.4rem 0">Hari ke-' + Math.min(hari + 1, 30) + ' / 30</p>' +
+          '<div class="bar-progres"><span style="width:' + Math.round(hari / 30 * 100) + '%"></span></div>' +
+          '<p class="subjudul" style="margin-top:.7rem"><svg class="ikon ikon-kecil" aria-hidden="true"><use href="#i-flame"/></svg> ' + hari + ' hari selesai · ' + centang + ' centang terkumpul</p>'
+        : '<p class="subjudul">Belum dimulai — progresmu mulai dari kosong, dan itu jujur. Centang pertamamu yang mengisinya.</p>';
+    }
+    $$("[data-pilar-progres]").forEach(function (el) {
+      var p = D.PILAR.filter(function (x) { return x.id === el.dataset.pilarProgres; })[0];
+      if (!p) return;
+      var selesai = (p.langkah || []).filter(function (l) { return state.pilar && state.pilar[p.id] && state.pilar[p.id][l.id]; }).length;
+      el.textContent = selesai + "/" + (p.langkah || []).length + " langkah selesai";
+    });
+  }
+  function renderSemua() { renderRingkasBeranda();
     renderFormMulai();
     renderDashboard();
     renderJalur();
